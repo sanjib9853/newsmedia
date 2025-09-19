@@ -1,0 +1,166 @@
+<html>
+<head>
+<title>sportsnews.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+sportsnews.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">newstype</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">SuppressLint</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">os</span><span class="s2">.</span><span class="s1">Bundle</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">fragment</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">Fragment</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">recyclerview</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">LinearLayoutManager</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">recyclerview</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">RecyclerView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">LayoutInflater</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">View</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">ViewGroup</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">ImageView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">LinearLayout</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">Toast</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">volley</span><span class="s2">.</span><span class="s1">Request</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">volley</span><span class="s2">.</span><span class="s1">RequestQueue</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">volley</span><span class="s2">.</span><span class="s1">Response</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">volley</span><span class="s2">.</span><span class="s1">VolleyError</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">volley</span><span class="s2">.</span><span class="s1">toolbox</span><span class="s2">.</span><span class="s1">StringRequest</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">volley</span><span class="s2">.</span><span class="s1">toolbox</span><span class="s2">.</span><span class="s1">Volley</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">R</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">cachenews</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">headlines</span><span class="s2">.</span><span class="s1">topheadlines</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">headlines</span><span class="s2">.</span><span class="s1">topheadlinesadapter</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">facebook</span><span class="s2">.</span><span class="s1">shimmer</span><span class="s2">.</span><span class="s1">ShimmerFrameLayout</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">json</span><span class="s2">.</span><span class="s1">JSONArray</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">json</span><span class="s2">.</span><span class="s1">JSONException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">json</span><span class="s2">.</span><span class="s1">JSONObject</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">sportsnews </span><span class="s0">extends </span><span class="s1">Fragment </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">RecyclerView topRecyclerView</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">topheadlinesadapter adapter</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">topheadlines</span><span class="s2">&gt; </span><span class="s1">headlinesList </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+    <span class="s0">private </span><span class="s1">ShimmerFrameLayout shimmerLayout</span><span class="s2">;</span>
+
+    <span class="s0">private final </span><span class="s1">String topheadlinesurl </span><span class="s2">=</span>
+            <span class="s3">&quot;https://gnews.io/api/v4/top-headlines?category=sports&amp;lang=en&amp;country=in&amp;max=20&amp;apikey=75e65adbd6c37d381891f5d0f2601ac8&quot;</span><span class="s2">;</span>
+
+    <span class="s0">private static final </span><span class="s1">String CACHE_KEY </span><span class="s2">= </span><span class="s3">&quot;sports&quot;</span><span class="s2">;</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">View onCreateView</span><span class="s2">(</span><span class="s1">LayoutInflater inflater</span><span class="s2">, </span><span class="s1">ViewGroup container</span><span class="s2">,</span>
+                             <span class="s1">Bundle savedInstanceState</span><span class="s2">) {</span>
+
+        <span class="s1">View view </span><span class="s2">= </span><span class="s1">inflater</span><span class="s2">.</span><span class="s1">inflate</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">fragment_sportsnews</span><span class="s2">, </span><span class="s1">container</span><span class="s2">, </span><span class="s0">false</span><span class="s2">);</span>
+        <span class="s1">shimmerLayout </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">shimmerLayout</span><span class="s2">);</span>
+        <span class="s1">topRecyclerView </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">trendingheadlines</span><span class="s2">);</span>
+
+        <span class="s1">adapter </span><span class="s2">= </span><span class="s0">new </span><span class="s1">topheadlinesadapter</span><span class="s2">(</span><span class="s1">headlinesList</span><span class="s2">, </span><span class="s1">requireContext</span><span class="s2">());</span>
+        <span class="s1">LinearLayoutManager layoutManager </span><span class="s2">= </span><span class="s0">new </span><span class="s1">LinearLayoutManager</span><span class="s2">(</span><span class="s1">requireContext</span><span class="s2">());</span>
+        <span class="s1">layoutManager</span><span class="s2">.</span><span class="s1">setOrientation</span><span class="s2">(</span><span class="s1">LinearLayoutManager</span><span class="s2">.</span><span class="s1">VERTICAL</span><span class="s2">);</span>
+        <span class="s1">topRecyclerView</span><span class="s2">.</span><span class="s1">setLayoutManager</span><span class="s2">(</span><span class="s1">layoutManager</span><span class="s2">);</span>
+        <span class="s1">topRecyclerView</span><span class="s2">.</span><span class="s1">setAdapter</span><span class="s2">(</span><span class="s1">adapter</span><span class="s2">);</span>
+
+        <span class="s4">// ✅ Load from cache if available</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">cachenews</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">(</span><span class="s1">CACHE_KEY</span><span class="s2">)) {</span>
+            <span class="s1">headlinesList</span><span class="s2">.</span><span class="s1">clear</span><span class="s2">();</span>
+            <span class="s1">headlinesList</span><span class="s2">.</span><span class="s1">addAll</span><span class="s2">(</span><span class="s1">cachenews</span><span class="s2">.</span><span class="s1">getHeadlines</span><span class="s2">(</span><span class="s1">CACHE_KEY</span><span class="s2">));</span>
+            <span class="s1">adapter</span><span class="s2">.</span><span class="s1">notifyDataSetChanged</span><span class="s2">();</span>
+
+            <span class="s1">shimmerLayout</span><span class="s2">.</span><span class="s1">stopShimmer</span><span class="s2">();</span>
+            <span class="s1">shimmerLayout</span><span class="s2">.</span><span class="s1">setVisibility</span><span class="s2">(</span><span class="s1">View</span><span class="s2">.</span><span class="s1">GONE</span><span class="s2">);</span>
+            <span class="s1">topRecyclerView</span><span class="s2">.</span><span class="s1">setVisibility</span><span class="s2">(</span><span class="s1">View</span><span class="s2">.</span><span class="s1">VISIBLE</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">shimmerLayout</span><span class="s2">.</span><span class="s1">startShimmer</span><span class="s2">();</span>
+            <span class="s1">gnews</span><span class="s2">();</span>
+        <span class="s2">}</span>
+
+        <span class="s0">return </span><span class="s1">view</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">gnews</span><span class="s2">() {</span>
+        <span class="s1">StringRequest request </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StringRequest</span><span class="s2">(</span><span class="s1">Request</span><span class="s2">.</span><span class="s1">Method</span><span class="s2">.</span><span class="s1">GET</span><span class="s2">, </span><span class="s1">topheadlinesurl</span><span class="s2">,</span>
+                <span class="s0">new </span><span class="s1">Response</span><span class="s2">.</span><span class="s1">Listener</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt;() {</span>
+                    <span class="s1">@SuppressLint</span><span class="s2">(</span><span class="s3">&quot;NotifyDataSetChanged&quot;</span><span class="s2">)</span>
+                    <span class="s1">@Override</span>
+                    <span class="s0">public void </span><span class="s1">onResponse</span><span class="s2">(</span><span class="s1">String response</span><span class="s2">) {</span>
+                        <span class="s0">try </span><span class="s2">{</span>
+                            <span class="s1">JSONObject jsonObject </span><span class="s2">= </span><span class="s0">new </span><span class="s1">JSONObject</span><span class="s2">(</span><span class="s1">response</span><span class="s2">);</span>
+                            <span class="s1">JSONArray jsonArray </span><span class="s2">= </span><span class="s1">jsonObject</span><span class="s2">.</span><span class="s1">optJSONArray</span><span class="s2">(</span><span class="s3">&quot;articles&quot;</span><span class="s2">);</span>
+                            <span class="s0">if </span><span class="s2">(</span><span class="s1">jsonArray </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                                <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s5">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">jsonArray</span><span class="s2">.</span><span class="s1">length</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+                                    <span class="s1">JSONObject article </span><span class="s2">= </span><span class="s1">jsonArray</span><span class="s2">.</span><span class="s1">optJSONObject</span><span class="s2">(</span><span class="s1">i</span><span class="s2">);</span>
+                                    <span class="s0">if </span><span class="s2">(</span><span class="s1">article </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+                                        <span class="s1">String title </span><span class="s2">= </span><span class="s1">article</span><span class="s2">.</span><span class="s1">optString</span><span class="s2">(</span><span class="s3">&quot;title&quot;</span><span class="s2">, </span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+                                        <span class="s1">String desp </span><span class="s2">= </span><span class="s1">article</span><span class="s2">.</span><span class="s1">optString</span><span class="s2">(</span><span class="s3">&quot;description&quot;</span><span class="s2">, </span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+                                        <span class="s1">String img </span><span class="s2">= </span><span class="s1">article</span><span class="s2">.</span><span class="s1">optString</span><span class="s2">(</span><span class="s3">&quot;image&quot;</span><span class="s2">, </span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+                                        <span class="s1">String content </span><span class="s2">= </span><span class="s1">article</span><span class="s2">.</span><span class="s1">optString</span><span class="s2">(</span><span class="s3">&quot;content&quot;</span><span class="s2">, </span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+                                        <span class="s1">String publishedat </span><span class="s2">= </span><span class="s1">article</span><span class="s2">.</span><span class="s1">optString</span><span class="s2">(</span><span class="s3">&quot;publishedAt&quot;</span><span class="s2">, </span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+                                        <span class="s1">String url </span><span class="s2">= </span><span class="s1">article</span><span class="s2">.</span><span class="s1">optString</span><span class="s2">(</span><span class="s3">&quot;url&quot;</span><span class="s2">, </span><span class="s3">&quot;&quot;</span><span class="s2">);</span>
+
+                                        <span class="s1">JSONObject sourceObj </span><span class="s2">= </span><span class="s1">article</span><span class="s2">.</span><span class="s1">getJSONObject</span><span class="s2">(</span><span class="s3">&quot;source&quot;</span><span class="s2">);</span>
+                                        <span class="s1">String sourceName </span><span class="s2">= </span><span class="s1">sourceObj</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s3">&quot;name&quot;</span><span class="s2">);</span>
+
+                                        <span class="s1">headlinesList</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">topheadlines</span><span class="s2">(</span>
+                                                <span class="s1">title</span><span class="s2">, </span><span class="s1">desp</span><span class="s2">, </span><span class="s1">sourceName</span><span class="s2">, </span><span class="s1">img</span><span class="s2">, </span><span class="s1">content</span><span class="s2">, </span><span class="s1">publishedat</span><span class="s2">, </span><span class="s1">url</span>
+                                        <span class="s2">));</span>
+                                    <span class="s2">}</span>
+                                <span class="s2">}</span>
+
+                                <span class="s4">// ✅ Save into cache</span>
+                                <span class="s1">cachenews</span><span class="s2">.</span><span class="s1">setHeadlines</span><span class="s2">(</span><span class="s1">CACHE_KEY</span><span class="s2">, </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;(</span><span class="s1">headlinesList</span><span class="s2">));</span>
+
+                                <span class="s1">adapter</span><span class="s2">.</span><span class="s1">notifyDataSetChanged</span><span class="s2">();</span>
+                                <span class="s1">shimmerLayout</span><span class="s2">.</span><span class="s1">stopShimmer</span><span class="s2">();</span>
+                                <span class="s1">shimmerLayout</span><span class="s2">.</span><span class="s1">setVisibility</span><span class="s2">(</span><span class="s1">View</span><span class="s2">.</span><span class="s1">GONE</span><span class="s2">);</span>
+                                <span class="s1">topRecyclerView</span><span class="s2">.</span><span class="s1">setVisibility</span><span class="s2">(</span><span class="s1">View</span><span class="s2">.</span><span class="s1">VISIBLE</span><span class="s2">);</span>
+                            <span class="s2">}</span>
+
+                        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">JSONException e</span><span class="s2">) {</span>
+                            <span class="s1">e</span><span class="s2">.</span><span class="s1">printStackTrace</span><span class="s2">();</span>
+                            <span class="s1">showIconToast</span><span class="s2">(</span><span class="s3">&quot;Parsing error in news data&quot;</span><span class="s2">, </span><span class="s1">R</span><span class="s2">.</span><span class="s1">drawable</span><span class="s2">.</span><span class="s1">app</span><span class="s2">);</span>
+                        <span class="s2">}</span>
+                    <span class="s2">}</span>
+                <span class="s2">},</span>
+                <span class="s0">new </span><span class="s1">Response</span><span class="s2">.</span><span class="s1">ErrorListener</span><span class="s2">() {</span>
+                    <span class="s1">@Override</span>
+                    <span class="s0">public void </span><span class="s1">onErrorResponse</span><span class="s2">(</span><span class="s1">VolleyError error</span><span class="s2">) {</span>
+                        <span class="s1">error</span><span class="s2">.</span><span class="s1">printStackTrace</span><span class="s2">();</span>
+                        <span class="s1">showIconToast</span><span class="s2">(</span><span class="s3">&quot;Data Not Found !!!&quot;</span><span class="s2">, </span><span class="s1">R</span><span class="s2">.</span><span class="s1">drawable</span><span class="s2">.</span><span class="s1">app</span><span class="s2">);</span>
+                        <span class="s1">shimmerLayout</span><span class="s2">.</span><span class="s1">stopShimmer</span><span class="s2">();</span>
+                        <span class="s1">shimmerLayout</span><span class="s2">.</span><span class="s1">setVisibility</span><span class="s2">(</span><span class="s1">View</span><span class="s2">.</span><span class="s1">GONE</span><span class="s2">);</span>
+                    <span class="s2">}</span>
+                <span class="s2">});</span>
+
+        <span class="s1">RequestQueue requestQueue </span><span class="s2">= </span><span class="s1">Volley</span><span class="s2">.</span><span class="s1">newRequestQueue</span><span class="s2">(</span><span class="s1">requireContext</span><span class="s2">());</span>
+        <span class="s1">requestQueue</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">request</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">showIconToast</span><span class="s2">(</span><span class="s1">String message</span><span class="s2">, </span><span class="s0">int </span><span class="s1">iconResId</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">getContext</span><span class="s2">() == </span><span class="s0">null</span><span class="s2">) </span><span class="s0">return</span><span class="s2">;</span>
+
+        <span class="s1">Toast toast </span><span class="s2">= </span><span class="s1">Toast</span><span class="s2">.</span><span class="s1">makeText</span><span class="s2">(</span><span class="s1">getContext</span><span class="s2">(), </span><span class="s1">message</span><span class="s2">, </span><span class="s1">Toast</span><span class="s2">.</span><span class="s1">LENGTH_LONG</span><span class="s2">);</span>
+        <span class="s1">View toastView </span><span class="s2">= </span><span class="s1">toast</span><span class="s2">.</span><span class="s1">getView</span><span class="s2">();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">toastView </span><span class="s0">instanceof </span><span class="s1">LinearLayout</span><span class="s2">) {</span>
+            <span class="s1">ImageView icon </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ImageView</span><span class="s2">(</span><span class="s1">getContext</span><span class="s2">());</span>
+            <span class="s1">icon</span><span class="s2">.</span><span class="s1">setImageResource</span><span class="s2">(</span><span class="s1">iconResId</span><span class="s2">);</span>
+            <span class="s2">((</span><span class="s1">LinearLayout</span><span class="s2">) </span><span class="s1">toastView</span><span class="s2">).</span><span class="s1">addView</span><span class="s2">(</span><span class="s1">icon</span><span class="s2">, </span><span class="s5">0</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s1">toast</span><span class="s2">.</span><span class="s1">show</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

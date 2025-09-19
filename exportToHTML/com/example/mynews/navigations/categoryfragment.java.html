@@ -1,0 +1,77 @@
+<html>
+<head>
+<title>categoryfragment.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+categoryfragment.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">os</span><span class="s2">.</span><span class="s1">Bundle</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">LayoutInflater</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">View</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">ViewGroup</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">NonNull</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">Nullable</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">cardview</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">CardView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">fragment</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">Fragment</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">fragment</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">FragmentTransaction</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">R</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">newstype</span><span class="s2">.</span><span class="s1">Allnews</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">newstype</span><span class="s2">.</span><span class="s1">businessnews</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">newstype</span><span class="s2">.</span><span class="s1">entertainmentnews</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">newstype</span><span class="s2">.</span><span class="s1">politics</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">newstype</span><span class="s2">.</span><span class="s1">sportsnews</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">newstype</span><span class="s2">.</span><span class="s1">trendingnews</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">categoryfragment </span><span class="s0">extends </span><span class="s1">Fragment </span><span class="s2">{</span>
+
+    <span class="s1">CardView btnAllNews</span><span class="s2">, </span><span class="s1">btnTrending</span><span class="s2">, </span><span class="s1">btnSports</span><span class="s2">, </span><span class="s1">btnEntertainment</span><span class="s2">, </span><span class="s1">btnPolitics</span><span class="s2">, </span><span class="s1">btnBusiness</span><span class="s2">;</span>
+
+    <span class="s1">@Nullable</span>
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">View onCreateView</span><span class="s2">(</span><span class="s1">@NonNull LayoutInflater inflater</span><span class="s2">, </span><span class="s1">@Nullable ViewGroup container</span><span class="s2">,</span>
+                             <span class="s1">@Nullable Bundle savedInstanceState</span><span class="s2">) {</span>
+        <span class="s1">View view </span><span class="s2">= </span><span class="s1">inflater</span><span class="s2">.</span><span class="s1">inflate</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">fragment_categoryfragment</span><span class="s2">, </span><span class="s1">container</span><span class="s2">, </span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s3">// Find buttons</span>
+        <span class="s1">btnAllNews </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">btnAllNews</span><span class="s2">);</span>
+        <span class="s1">btnTrending </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">btnTrending</span><span class="s2">);</span>
+        <span class="s1">btnSports </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">btnSports</span><span class="s2">);</span>
+        <span class="s1">btnEntertainment </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">btnEntertainment</span><span class="s2">);</span>
+        <span class="s1">btnPolitics </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">btnPolitics</span><span class="s2">);</span>
+        <span class="s1">btnBusiness </span><span class="s2">= </span><span class="s1">view</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">btnBusiness</span><span class="s2">);</span>
+
+        <span class="s3">// Click Listeners</span>
+        <span class="s1">btnAllNews</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; openFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Allnews</span><span class="s2">()));</span>
+        <span class="s1">btnTrending</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; openFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">trendingnews</span><span class="s2">()));</span>
+        <span class="s1">btnSports</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; openFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">sportsnews</span><span class="s2">()));</span>
+        <span class="s1">btnEntertainment</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; openFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">entertainmentnews</span><span class="s2">()));</span>
+        <span class="s1">btnPolitics</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; openFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">politics</span><span class="s2">()));</span>
+        <span class="s1">btnBusiness</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; openFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">businessnews</span><span class="s2">()));</span>
+
+        <span class="s0">return </span><span class="s1">view</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">openFragment</span><span class="s2">(</span><span class="s1">Fragment fragment</span><span class="s2">) {</span>
+        <span class="s1">FragmentTransaction transaction </span><span class="s2">= </span><span class="s1">requireActivity</span><span class="s2">().</span><span class="s1">getSupportFragmentManager</span><span class="s2">().</span><span class="s1">beginTransaction</span><span class="s2">();</span>
+        <span class="s1">transaction</span><span class="s2">.</span><span class="s1">replace</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">fragment_container</span><span class="s2">, </span><span class="s1">fragment</span><span class="s2">); </span><span class="s3">// fragment_container = your container in activity_main.xml</span>
+        <span class="s1">transaction</span><span class="s2">.</span><span class="s1">addToBackStack</span><span class="s2">(</span><span class="s0">null</span><span class="s2">); </span><span class="s3">// so user can go back</span>
+        <span class="s1">transaction</span><span class="s2">.</span><span class="s1">commit</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

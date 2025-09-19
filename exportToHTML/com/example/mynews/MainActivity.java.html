@@ -1,0 +1,145 @@
+<html>
+<head>
+<title>MainActivity.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MainActivity.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">SuppressLint</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Intent</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">database</span><span class="s2">.</span><span class="s1">sqlite</span><span class="s2">.</span><span class="s1">SQLiteDatabase</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">os</span><span class="s2">.</span><span class="s1">Bundle</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">View</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">ImageButton</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">android</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">Toast</span><span class="s2">;</span>
+
+
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">categoryfragment</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">homefragment</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">mynews</span><span class="s2">.</span><span class="s1">navigations</span><span class="s2">.</span><span class="s1">searchfragment</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">google</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">bottomnavigation</span><span class="s2">.</span><span class="s1">BottomNavigationView</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">com</span><span class="s2">.</span><span class="s1">google</span><span class="s2">.</span><span class="s1">firebase</span><span class="s2">.</span><span class="s1">auth</span><span class="s2">.</span><span class="s1">FirebaseAuth</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">activity</span><span class="s2">.</span><span class="s1">EdgeToEdge</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">appcompat</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">AppCompatActivity</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">appcompat</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">PopupMenu</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">graphics</span><span class="s2">.</span><span class="s1">Insets</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">ViewCompat</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">WindowInsetsCompat</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">fragment</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">Fragment</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">fragment</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">FragmentManager</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">fragment</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">FragmentTransaction</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">androidx</span><span class="s2">.</span><span class="s1">appcompat</span><span class="s2">.</span><span class="s1">widget</span><span class="s2">.</span><span class="s1">Toolbar</span><span class="s2">;</span>
+
+
+
+<span class="s0">public class </span><span class="s1">MainActivity </span><span class="s0">extends </span><span class="s1">AppCompatActivity </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">BottomNavigationView bottomNavigationView</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">ImageButton imageButton</span><span class="s2">;</span>
+
+    <span class="s1">@SuppressLint</span><span class="s2">({</span><span class="s3">&quot;MissingInflatedId&quot;</span><span class="s2">, </span><span class="s3">&quot;NonConstantResourceId&quot;</span><span class="s2">})</span>
+    <span class="s1">@Override</span>
+    <span class="s0">protected void </span><span class="s1">onCreate</span><span class="s2">(</span><span class="s1">Bundle savedInstanceState</span><span class="s2">) {</span>
+        <span class="s0">super</span><span class="s2">.</span><span class="s1">onCreate</span><span class="s2">(</span><span class="s1">savedInstanceState</span><span class="s2">);</span>
+        <span class="s1">EdgeToEdge</span><span class="s2">.</span><span class="s1">enable</span><span class="s2">(</span><span class="s0">this</span><span class="s2">);</span>
+        <span class="s1">setContentView</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">activity_main</span><span class="s2">);</span>
+        <span class="s1">Toolbar toolbar </span><span class="s2">= </span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">my_toolbar</span><span class="s2">);</span>
+        <span class="s1">setSupportActionBar</span><span class="s2">(</span><span class="s1">toolbar</span><span class="s2">);</span>
+        <span class="s1">getSupportActionBar</span><span class="s2">().</span><span class="s1">setDisplayShowTitleEnabled</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+
+        <span class="s1">ViewCompat</span><span class="s2">.</span><span class="s1">setOnApplyWindowInsetsListener</span><span class="s2">(</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">main</span><span class="s2">), (</span><span class="s1">v</span><span class="s2">, </span><span class="s1">insets</span><span class="s2">) </span><span class="s1">-&gt; </span><span class="s2">{</span>
+            <span class="s1">Insets systemBars </span><span class="s2">= </span><span class="s1">insets</span><span class="s2">.</span><span class="s1">getInsets</span><span class="s2">(</span><span class="s1">WindowInsetsCompat</span><span class="s2">.</span><span class="s1">Type</span><span class="s2">.</span><span class="s1">systemBars</span><span class="s2">());</span>
+            <span class="s1">v</span><span class="s2">.</span><span class="s1">setPadding</span><span class="s2">(</span><span class="s1">systemBars</span><span class="s2">.</span><span class="s1">left</span><span class="s2">, </span><span class="s1">systemBars</span><span class="s2">.</span><span class="s1">top</span><span class="s2">, </span><span class="s1">systemBars</span><span class="s2">.</span><span class="s1">right</span><span class="s2">, </span><span class="s1">systemBars</span><span class="s2">.</span><span class="s1">bottom</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">insets</span><span class="s2">;</span>
+        <span class="s2">});</span>
+
+        <span class="s1">bottomNavigationView </span><span class="s2">= </span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">btnavigation</span><span class="s2">);</span>
+        <span class="s1">imageButton </span><span class="s2">= </span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">downloadednews</span><span class="s2">);</span>
+
+        <span class="s1">loadFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">homefragment</span><span class="s2">());</span>
+        <span class="s1">bottomNavigationView</span><span class="s2">.</span><span class="s1">setSelectedItemId</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">navhome</span><span class="s2">);</span>
+
+        <span class="s1">imageButton</span><span class="s2">.</span><span class="s1">setOnClickListener</span><span class="s2">(</span><span class="s1">v -&gt; </span><span class="s2">{</span>
+            <span class="s1">loadFragment</span><span class="s2">(</span><span class="s0">new </span><span class="s1">downloadnewsfragment</span><span class="s2">());</span>
+        <span class="s2">});</span>
+
+        <span class="s1">bottomNavigationView</span><span class="s2">.</span><span class="s1">setOnItemSelectedListener</span><span class="s2">(</span><span class="s1">item -&gt; </span><span class="s2">{</span>
+            <span class="s1">Fragment selectedFragment </span><span class="s2">= </span><span class="s0">null</span><span class="s2">;</span>
+
+            <span class="s0">int </span><span class="s1">itemId </span><span class="s2">= </span><span class="s1">item</span><span class="s2">.</span><span class="s1">getItemId</span><span class="s2">();</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">itemId </span><span class="s2">== </span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">navhome</span><span class="s2">) {</span>
+                <span class="s1">selectedFragment </span><span class="s2">= </span><span class="s0">new </span><span class="s1">homefragment</span><span class="s2">();</span>
+            <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">itemId </span><span class="s2">== </span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">navfav</span><span class="s2">) {</span>
+                <span class="s1">selectedFragment </span><span class="s2">= </span><span class="s0">new </span><span class="s1">searchfragment</span><span class="s2">();</span>
+            <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">itemId </span><span class="s2">== </span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">navcat</span><span class="s2">) {</span>
+                <span class="s1">selectedFragment </span><span class="s2">= </span><span class="s0">new </span><span class="s1">categoryfragment</span><span class="s2">();</span>
+            <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">itemId </span><span class="s2">== </span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">navmore</span><span class="s2">) {</span>
+                <span class="s1">View menuItemView </span><span class="s2">= </span><span class="s1">bottomNavigationView</span><span class="s2">.</span><span class="s1">findViewById</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">navmore</span><span class="s2">);</span>
+                <span class="s1">PopupMenu popup </span><span class="s2">= </span><span class="s0">new </span><span class="s1">PopupMenu</span><span class="s2">(</span><span class="s0">this</span><span class="s2">, </span><span class="s1">menuItemView</span><span class="s2">);</span>
+                <span class="s1">popup</span><span class="s2">.</span><span class="s1">getMenuInflater</span><span class="s2">().</span><span class="s1">inflate</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">menu</span><span class="s2">.</span><span class="s1">popupmenu</span><span class="s2">, </span><span class="s1">popup</span><span class="s2">.</span><span class="s1">getMenu</span><span class="s2">());</span>
+
+                <span class="s1">popup</span><span class="s2">.</span><span class="s1">setOnMenuItemClickListener</span><span class="s2">(</span><span class="s1">menuItem -&gt; </span><span class="s2">{</span>
+                    <span class="s0">int </span><span class="s1">id </span><span class="s2">= </span><span class="s1">menuItem</span><span class="s2">.</span><span class="s1">getItemId</span><span class="s2">();</span>
+
+                    <span class="s0">if </span><span class="s2">(</span><span class="s1">id </span><span class="s2">== </span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">logout</span><span class="s2">) {</span>
+                        <span class="s1">FirebaseAuth auth </span><span class="s2">= </span><span class="s1">FirebaseAuth</span><span class="s2">.</span><span class="s1">getInstance</span><span class="s2">();</span>
+                        <span class="s1">auth</span><span class="s2">.</span><span class="s1">signOut</span><span class="s2">();</span>
+                        <span class="s1">deltable</span><span class="s2">();</span>
+                        <span class="s1">Intent intent </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Intent</span><span class="s2">(</span><span class="s0">this</span><span class="s2">, </span><span class="s1">activity_sign_up</span><span class="s2">.</span><span class="s0">class</span><span class="s2">);</span>
+                        <span class="s1">intent</span><span class="s2">.</span><span class="s1">setFlags</span><span class="s2">(</span><span class="s1">Intent</span><span class="s2">.</span><span class="s1">FLAG_ACTIVITY_NEW_TASK </span><span class="s2">| </span><span class="s1">Intent</span><span class="s2">.</span><span class="s1">FLAG_ACTIVITY_CLEAR_TASK</span><span class="s2">); </span><span class="s4">// Clear back stack</span>
+                        <span class="s1">startActivity</span><span class="s2">(</span><span class="s1">intent</span><span class="s2">);</span>
+                        <span class="s1">finish</span><span class="s2">();</span>
+
+                        <span class="s1">Toast</span><span class="s2">.</span><span class="s1">makeText</span><span class="s2">(</span><span class="s0">this</span><span class="s2">, </span><span class="s3">&quot;Successfully logout&quot;</span><span class="s2">, </span><span class="s1">Toast</span><span class="s2">.</span><span class="s1">LENGTH_SHORT</span><span class="s2">).</span><span class="s1">show</span><span class="s2">();</span>
+                    <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">id </span><span class="s2">== </span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">exit</span><span class="s2">) {</span>
+                        <span class="s1">finish</span><span class="s2">();</span>
+                    <span class="s2">}</span>
+
+                    <span class="s0">return true</span><span class="s2">;</span>
+                <span class="s2">});</span>
+
+                <span class="s1">popup</span><span class="s2">.</span><span class="s1">show</span><span class="s2">();</span>
+                <span class="s0">return true</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s0">return </span><span class="s1">loadFragment</span><span class="s2">(</span><span class="s1">selectedFragment</span><span class="s2">);</span>
+        <span class="s2">});</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">deltable</span><span class="s2">(){</span>
+        <span class="s1">database db </span><span class="s2">= </span><span class="s0">new </span><span class="s1">database</span><span class="s2">(</span><span class="s0">this</span><span class="s2">);</span>
+        <span class="s1">SQLiteDatabase sd </span><span class="s2">= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">getWritableDatabase</span><span class="s2">();</span>
+        <span class="s1">sd</span><span class="s2">.</span><span class="s1">delete</span><span class="s2">(</span><span class="s3">&quot;downloads&quot;</span><span class="s2">, </span><span class="s0">null</span><span class="s2">, </span><span class="s0">null</span><span class="s2">);</span>
+        <span class="s1">db</span><span class="s2">.</span><span class="s1">close</span><span class="s2">();</span>
+    <span class="s2">}</span>
+    <span class="s0">private boolean </span><span class="s1">loadFragment</span><span class="s2">(</span><span class="s1">Fragment fragment</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">fragment </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s1">FragmentManager fm </span><span class="s2">= </span><span class="s1">getSupportFragmentManager</span><span class="s2">();</span>
+            <span class="s1">FragmentTransaction ft </span><span class="s2">= </span><span class="s1">fm</span><span class="s2">.</span><span class="s1">beginTransaction</span><span class="s2">();</span>
+            <span class="s1">ft</span><span class="s2">.</span><span class="s1">replace</span><span class="s2">(</span><span class="s1">R</span><span class="s2">.</span><span class="s1">id</span><span class="s2">.</span><span class="s1">fragment_container</span><span class="s2">, </span><span class="s1">fragment</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">fragment </span><span class="s0">instanceof </span><span class="s1">downloadnewsfragment</span><span class="s2">) {</span>
+                <span class="s1">ft</span><span class="s2">.</span><span class="s1">addToBackStack</span><span class="s2">(</span><span class="s0">null</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s1">ft</span><span class="s2">.</span><span class="s1">commit</span><span class="s2">();</span>
+            <span class="s0">return true</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s0">return false</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
